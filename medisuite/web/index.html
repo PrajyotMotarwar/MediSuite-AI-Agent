@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MediSuite AI Healthcare Platform</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark">M</span><div><strong>MediSuite</strong><small>Clinical intelligence</small></div></div>
+    <nav id="nav"></nav>
+    <div class="sidebar-footer">
+      <button id="themeToggle" class="theme-button" type="button">
+        <span id="themeIcon" class="theme-icon">D</span>
+        <span id="themeLabel">Night shift</span>
+      </button>
+      <div id="systemStatus" class="system-status">Checking system...</div>
+    </div>
+  </aside>
+  <main>
+    <header>
+      <div><p class="eyebrow">AI-powered care operations</p><h1 id="pageTitle">Health command center</h1></div>
+      <div class="profile"><span class="pulse"></span><span>Safety monitoring active</span></div>
+    </header>
+
+    <section id="dashboard" class="view active">
+      <div class="hero">
+        <div><span class="chip">Multi-agent orchestration</span><h2>One workspace for clearer healthcare decisions.</h2>
+        <p>Screen symptoms, understand reports, validate claims, and coordinate follow-up care through one secure workflow.</p></div>
+        <button class="primary" data-open="symptoms">Start assessment</button>
+      </div>
+      <div class="metrics">
+        <article><small>Available workflows</small><strong>9</strong><span>Independent agents plus coordinated care</span></article>
+        <article><small>Safety layer</small><strong>24/7</strong><span>Rule-first emergency screening</span></article>
+        <article><small>Platform status</small><strong id="healthMode">Loading</strong><span id="healthModel">Checking configuration</span></article>
+      </div>
+      <div class="section-heading"><div><p class="eyebrow">Capabilities</p><h2>Choose an AI agent</h2></div></div>
+      <div id="agentGrid" class="agent-grid"></div>
+    </section>
+
+    <section id="workspace" class="view">
+      <div class="workspace-grid">
+        <article class="panel form-panel"><div class="panel-head"><span id="agentIcon" class="icon"></span><div><p class="eyebrow">Healthcare agent</p><h2 id="agentTitle"></h2></div></div><div id="agentForm"></div></article>
+        <article class="panel result-panel"><div class="panel-head"><div><p class="eyebrow">Structured output</p><h2>Assessment result</h2></div><span id="resultBadge" class="badge">Ready</span></div><div id="agentResult" class="empty-state"><strong>No analysis yet</strong><p>Complete the form to generate a structured result.</p></div></article>
+      </div>
+    </section>
+
+    <section id="appointments" class="view">
+      <div id="reminderBanner" class="reminder-banner" hidden></div>
+      <div class="workspace-grid">
+        <article class="panel form-panel"><div class="panel-head"><div><p class="eyebrow">Care coordination</p><h2>Book appointment</h2></div></div>
+          <form id="appointmentForm" class="stack">
+            <label>Patient name<input name="patient_name" required></label>
+            <label>Doctor name<input name="doctor_name" required></label>
+            <label>Specialty<input name="specialty" required></label>
+            <label>Date and time<input type="datetime-local" name="appointment_at" required></label>
+            <label>Reason<textarea name="reason"></textarea></label>
+            <label>Reminder<select name="reminder_minutes"><option value="60">1 hour before</option><option value="1440">1 day before</option><option value="10080">1 week before</option></select></label>
+            <button class="primary" type="submit">Book appointment</button>
+          </form>
+        </article>
+        <article class="panel"><div class="panel-head"><div><p class="eyebrow">Schedule</p><h2>Upcoming appointments</h2></div></div><div id="appointmentList"></div></article>
+      </div>
+    </section>
+
+    <section id="chat" class="view">
+      <article class="panel chat-shell"><div class="panel-head"><div><p class="eyebrow">Persistent conversation</p><h2>Health chat assistant</h2></div></div>
+        <div id="chatMessages" class="chat-messages"></div>
+        <form id="chatForm" class="chat-form"><input name="message" placeholder="Ask about health, medicines, reports, or insurance..." required><button class="primary">Send</button></form>
+      </article>
+    </section>
+  </main>
+  <div id="toast" class="toast"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
